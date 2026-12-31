@@ -4,10 +4,27 @@ A lightweight Wayland-friendly utility for locking keyboard input while cleaning
 
 ## Features
 
-- Locks keyboard input using `python-evdev` so you can wipe keys without typing random text.
-- Minimal white keyboard tray icon in the GNOME top bar that switches to a padlock icon when locked.
-- Optional `ui/waybar/` configuration and styling for Sway/Hyprland/Waybar users.
-- One-command install and uninstall scripts with GNOME login autostart.
+- **Kernel-level input lock** via `python-evdev` (works on Wayland & X11)
+- **Minimal lock overlay** — 80% translucent dark-gray floating status box
+- **Live keypress counter** — tracks blocked keypresses in real time and shows a 3-second summary on unlock
+- **Emergency bypass** — press `Left Ctrl + Right Alt + Esc` to force-unlock without a mouse
+- **GNOME top-bar tray icon** with login autostart
+- **Optional Waybar configs** (`ui/waybar/config.jsonc` and `ui/waybar/style.css`) for Sway/Hyprland
+
+## Usage
+
+### GNOME (Tray Icon)
+
+- Click the keyboard icon in the top bar and select **Lock Keyboard (Clean Mode)** to lock input.
+- A translucent overlay will appear showing the live count of blocked keypresses.
+- Click **Unlock Keyboard** from the tray icon to unlock and view the 3-second cleanup summary before the overlay hides.
+- **Emergency bypass:** Press `Left Ctrl + Right Alt + Esc` together to unlock immediately without using the mouse.
+- The tray icon starts automatically on login via `~/.config/autostart/Linux-Keyboard-Clean-Mode.desktop`.
+
+### Waybar (Sway / Hyprland)
+
+- Add the snippets from `ui/waybar/config.jsonc` and `ui/waybar/style.css` to your Waybar configuration to toggle keyboard cleaner mode from your bar.
+-
 
 ## ​Why This Is Practical
 
