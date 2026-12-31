@@ -9,6 +9,15 @@ A lightweight Wayland-friendly utility for locking keyboard input while cleaning
 - Optional `ui/waybar/` configuration and styling for Sway/Hyprland/Waybar users.
 - One-command install and uninstall scripts with GNOME login autostart.
 
+## ​Why This Is Practical
+
+​Normally, the easiest way to clean a keyboard is to unplug it or shut down the computer. That isn't always an option—especially if you're in the middle of a long compile, running a server, rendering a file, downloading something large, or working with dozens of tabs and terminals open on a laptop with a built-in keyboard.
+​Wiping down a live keyboard can easily lead to:
+​Accidentally sending half-written emails or chat messages
+​Triggering unwanted shortcuts (closing tabs, killing terminal processes, switching workspaces, or locking the screen)
+​Typing random characters into an open code file or command line
+​Linux-Keyboard-Clean-Mode lets you lock keyboard input in one click while keeping your entire system running untouched—so you can clean your keys and get right back to work without restarting anything.
+
 ## Requirements
 
 - Linux (Fedora / Debian / Ubuntu)
