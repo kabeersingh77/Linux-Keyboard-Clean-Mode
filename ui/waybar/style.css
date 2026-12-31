@@ -1,0 +1,12 @@
+#custom-keyboard-cleaner {
+  padding: 0 10px;
+  color: #c8c8c8;
+  background-color: #191919;
+  font-family: "Inter", sans-serif;
+}
+
+#custom-keyboard-cleaner.locked {
+  color: #ffffff;
+  background-color: #c62828;
+  font-weight: bold;
+}

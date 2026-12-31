@@ -1,0 +1,9 @@
+{
+  "custom/keyboard-cleaner": {
+    "exec": "/home/kabeersingh77/Linux-Keyboard-Cleaner-Mode/.venv/bin/python /home/kabeersingh77/Linux-Keyboard-Cleaner-Mode/backend/cleaner.py status",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "/home/kabeersingh77/Linux-Keyboard-Cleaner-Mode/.venv/bin/python /home/kabeersingh77/Linux-Keyboard-Cleaner-Mode/backend/cleaner.py toggle"
+  }
+}
