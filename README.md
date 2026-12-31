@@ -21,8 +21,8 @@ A lightweight Wayland-friendly utility for locking keyboard input while cleaning
 ## Installation
 
 ```bash
-git clone [https://github.com/.git](https://github.com/kabeersingh77/Linux-Keyboard-Clean-Mode.git)
-cd linux-keyboard-cleaner-mode
+git clone https://github.com/kabeersingh77/Linux-Keyboard-Clean-Mode.git
+cd linux-keyboard-clean-mode
 ./install.sh
 ```
 
