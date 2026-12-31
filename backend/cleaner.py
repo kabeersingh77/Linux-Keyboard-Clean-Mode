@@ -13,11 +13,13 @@ import signal
 import subprocess
 import sys
 import time
+import select
 from typing import Any
 
 from evdev import InputDevice, ecodes, list_devices
 
 PID_FILE = "/tmp/keyboard_cleaner.pid"
+COUNT_FILE = "/tmp/keyboard_cleaner_count.txt"
 WAYBAR_SIGNAL = "8"
 SAFETY_TIMEOUT_SECONDS = 120  # Auto-unlock after 2 minutes
 
@@ -120,8 +122,33 @@ def hold_lock(device_paths: list[str] | None = None) -> None:
 
         notify_waybar()
         start = time.monotonic()
+        pressed_keys = set()
+        BYPASS_KEYS = {ecodes.KEY_LEFTCTRL, ecodes.KEY_RIGHTALT, ecodes.KEY_ESC}
+        count = 0
+        with open(COUNT_FILE, "w") as f:
+            f.write("0")
+        
         while running and (time.monotonic() - start) < SAFETY_TIMEOUT_SECONDS:
-            time.sleep(0.2)
+            readable, _, _ = select.select(grabbed, [], [], 0.1)
+            for dev in readable:
+                try:
+                    for event in dev.read():
+                        if event.type == ecodes.EV_KEY:
+                            if event.value == 1:  # key down
+                                count += 1
+                                with open(COUNT_FILE, "w") as f:
+                                    f.write(str(count))
+                                pressed_keys.add(event.code)
+
+                                # Emergency bypass: Left Ctrl + Right Alt + ESC
+                                if BYPASS_KEYS.issubset(pressed_keys):
+                                    running = False
+                                    break
+                            elif event.value == 0:  # key up
+                                pressed_keys.discard(event.code)
+                except OSError:
+                    continue
+
     finally:
         for dev in grabbed:
             try:
